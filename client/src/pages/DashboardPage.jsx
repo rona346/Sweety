@@ -10,6 +10,7 @@ import EmptyState from '../components/EmptyState';
 import Navbar from '../components/Navbar';
 import ReadingForm from '../components/ReadingForm';
 import ReadingList from '../components/ReadingList';
+import ReportsSection from '../components/ReportsSection';
 import {
   SLOT_ORDER,
   formatGlucoseValue,
@@ -19,6 +20,7 @@ import {
 } from '../utils/readingHelpers';
 
 export default function DashboardPage() {
+  const [activeTab, setActiveTab] = useState('readings');
   const [readings, setReadings] = useState([]);
   const [editingReading, setEditingReading] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -179,54 +181,86 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Feedback Banners */}
-        {(successMessage || pageError) && (
-          <div className="space-y-2">
-            <Alert
-              type="success"
-              message={successMessage}
-              onClose={() => setSuccessMessage('')}
-            />
-            <Alert
-              type="error"
-              message={pageError}
-              onClose={() => setPageError('')}
-            />
-          </div>
-        )}
-
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-4 lg:sticky lg:top-22">
-            <ReadingForm
-              readings={readings}
-              editingReading={editingReading}
-              isSubmitting={isSubmitting}
-              apiError={formError}
-              onSubmit={handleSaveReading}
-              onCancelEdit={handleCancelEdit}
-            />
-          </div>
-
-          <div className="lg:col-span-8">
-            {isLoading ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-10 flex flex-col items-center justify-center gap-3 text-slate-500">
-                <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
-                <p className="text-sm font-medium">Loading your glucose readings...</p>
-              </div>
-            ) : readings.length === 0 ? (
-              <EmptyState />
-            ) : (
-              <ReadingList
-                readings={readings}
-                editingId={editingReading?.id ?? null}
-                deletingId={deletingId}
-                onEdit={handleEditClick}
-                onDelete={handleDeleteReading}
-              />
-            )}
-          </div>
+        {/* Navigation Tabs */}
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('readings')}
+            className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+              activeTab === 'readings'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            Readings
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('reports')}
+            className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+              activeTab === 'reports'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            Reports
+          </button>
         </div>
+
+        {activeTab === 'reports' ? (
+          <ReportsSection />
+        ) : (
+          <>
+            {/* Feedback Banners */}
+            {(successMessage || pageError) && (
+              <div className="space-y-2">
+                <Alert
+                  type="success"
+                  message={successMessage}
+                  onClose={() => setSuccessMessage('')}
+                />
+                <Alert
+                  type="error"
+                  message={pageError}
+                  onClose={() => setPageError('')}
+                />
+              </div>
+            )}
+
+            {/* Main Content Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-4 lg:sticky lg:top-22">
+                <ReadingForm
+                  readings={readings}
+                  editingReading={editingReading}
+                  isSubmitting={isSubmitting}
+                  apiError={formError}
+                  onSubmit={handleSaveReading}
+                  onCancelEdit={handleCancelEdit}
+                />
+              </div>
+
+              <div className="lg:col-span-8">
+                {isLoading ? (
+                  <div className="bg-white rounded-2xl border border-slate-200 p-10 flex flex-col items-center justify-center gap-3 text-slate-500">
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
+                    <p className="text-sm font-medium">Loading your glucose readings...</p>
+                  </div>
+                ) : readings.length === 0 ? (
+                  <EmptyState />
+                ) : (
+                  <ReadingList
+                    readings={readings}
+                    editingId={editingReading?.id ?? null}
+                    deletingId={deletingId}
+                    onEdit={handleEditClick}
+                    onDelete={handleDeleteReading}
+                  />
+                )}
+              </div>
+            </div>
+          </>
+        )}
       </main>
     </div>
   );

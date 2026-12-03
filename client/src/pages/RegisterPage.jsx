@@ -52,7 +52,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
         <div className="text-center mb-6">
           <span className="inline-flex items-center justify-center rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs font-semibold tracking-wide uppercase">
-            GlucoTrack
+            Sweety
           </span>
           <h1 className="mt-3 text-2xl font-bold text-slate-900">Create your account</h1>
           <p className="mt-1 text-sm text-slate-600">

@@ -8,9 +8,15 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-sm">
-            G
+            S
           </span>
-          <span className="font-bold text-slate-900 tracking-tight">GlucoTrack</span>
+          <div>
+            <span className="font-bold text-slate-900 tracking-tight">Sweety</span>
+            <span className="text-slate-400 mx-1.5 hidden sm:inline">·</span>
+            <span className="text-sm font-medium text-slate-600 hidden sm:inline">
+              Blood Glucose Tracker
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4">

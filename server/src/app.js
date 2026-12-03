@@ -15,7 +15,7 @@ app.use(
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'sweety-api' });
+  res.json({ status: 'ok', service: 'GlucoTrack API' });
 });
 
 app.use('/api/auth', authRoutes);
